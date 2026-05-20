@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+
+
+ <script>
+let products = [
+    {id:1, name: "Milk", count: 100},
+    {id:2, name: "Orange", count: 100},
+    {id:3, name: "Butter", count: 100},
+];
+
+let a = {id:4, name: "Ổi", count: 102}
+
+products.push(a)
+console.log(products)
+
+products = products.filter(xet =>
+    xet.id !== 2)
+console.log(products)
+
+let tim1 = products.find(tim => tim.id === 3)
+if (tim1){
+    tim1.count = 0
+}
+console.log(products)
+
+
+let key = prompt("Nhập name cần tìm")
+// key = key.toLocaleLowerCase()
+let tim2 = products.find(tim => tim.name === key)
+if (tim2){
+    console.log("Tim thấy sản phẩm", tim2)
+} else {
+    console.log("Không tìm thấy sản phẩm")
+}
+
+
+
+
+ </script>
+</body>
+</html>

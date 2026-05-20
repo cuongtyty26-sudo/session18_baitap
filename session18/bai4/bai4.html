@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bàn Phím Ảo</title>
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f2f2f2;
+    }
+
+    .keyboard-container{
+      width: 900px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    textarea{
+      width: 100%;
+      height: 120px;
+      resize: none;
+      padding: 15px;
+      font-size: 22px;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      margin-bottom: 20px;
+      outline: none;
+    }
+
+    .keyboard{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row{
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button{
+      width: 60px;
+      height: 60px;
+      border: none;
+      border-radius: 10px;
+      background: #e0e0e0;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover{
+      background: #cfcfcf;
+      transform: scale(1.05);
+    }
+
+    .delete{
+      width: 130px;
+      background: red;
+      color: white;
+    }
+
+    .space{
+      width: 300px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="keyboard-container">
+
+    <textarea
+      id="display"
+      placeholder="Nhập nội dung..."
+      readonly
+    ></textarea>
+
+    <div class="keyboard">
+
+    
+      <div class="row">
+        <button onclick="addText('q')">q</button>
+        <button onclick="addText('w')">w</button>
+        <button onclick="addText('e')">e</button>
+        <button onclick="addText('r')">r</button>
+        <button onclick="addText('t')">t</button>
+        <button onclick="addText('y')">y</button>
+        <button onclick="addText('u')">u</button>
+        <button onclick="addText('i')">i</button>
+        <button onclick="addText('o')">o</button>
+        <button onclick="addText('p')">p</button>
+      </div>
+
+      
+      <div class="row">
+        <button onclick="addText('a')">a</button>
+        <button onclick="addText('s')">s</button>
+        <button onclick="addText('d')">d</button>
+        <button onclick="addText('f')">f</button>
+        <button onclick="addText('g')">g</button>
+        <button onclick="addText('h')">h</button>
+        <button onclick="addText('j')">j</button>
+        <button onclick="addText('k')">k</button>
+        <button onclick="addText('l')">l</button>
+      </div>
+
+    
+      <div class="row">
+        <button onclick="addText('z')">z</button>
+        <button onclick="addText('x')">x</button>
+        <button onclick="addText('c')">c</button>
+        <button onclick="addText('v')">v</button>
+        <button onclick="addText('b')">b</button>
+        <button onclick="addText('n')">n</button>
+        <button onclick="addText('m')">m</button>
+
+        <button class="delete" onclick="deleteText()">
+          Xóa
+        </button>
+      </div>
+
+      
+      <div class="row">
+        <button
+          class="space"
+          onclick="addText(' ')"
+        >
+          Space
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const display = document.getElementById("display");
+
+  
+    function addText(letter){
+
+      display.value += letter;
+
+    }
+
+    function deleteText(){
+
+      display.value = display.value.slice(0,-1);
+
+    }
+
+  </script>
+
+</body>
+</html>

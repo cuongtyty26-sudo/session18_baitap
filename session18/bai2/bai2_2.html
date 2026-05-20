@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+</head>
+<body>
+
+
+ <script>
+let khoa = [
+    {
+        name: "HTML",
+        complete: false
+    },
+
+    {
+        name: "CSS",
+        complete: true
+    },
+
+    {
+        name: "Basic of JavaScript",
+        complete: false
+    },
+
+    {
+        name: "Node Package Manager (npm)",
+        complete: false
+    },
+
+    {
+        name: "Git",
+        complete: false
+    }
+]
+
+function show(){
+    console.log("danh sách khóa học là: ")
+    for (let i = 0;i< khoa.length; i++ ){
+        console.log(`${i+1}.${khoa[i].name}`)
+        console.log(`Tình trạng ${khoa[i].complete}`)
+    }
+}
+
+show()
+
+while(true){
+    let choice = prompt("Nhập C/R/U/D/E").toLocaleUpperCase()
+    if (choice === "C") {
+         let newName = prompt(
+            "Nhập tên khóa học mới"
+        )
+
+        let newStatus = prompt(
+            "Hoàn thành chưa? true / false"
+        )
+
+        khoa.push({
+            name: newName,
+            complete: newStatus === "true"
+        })
+    show()
+    } else if (choice === "R"){
+        show()
+    } else if (choice === "U"){
+        let vitri = +prompt("Nhập vào vị trí muốn update")
+        if (vitri >=1 && vitri <= khoa.length){
+            let tenmoi = prompt("nhập tên mới")
+            let trangthaimoi = prompt("Nhập trạng thái mới true or false")
+            khoa[vitri-1].name = tenmoi
+            khoa[vitri-1].complete = trangthaimoi 
+            show()
+        } else {
+            alert("vị trí không hợp lệ")
+        }
+    } else if (choice === "D"){
+        let vitri = +prompt("Nhập vị trí muốn xóa")
+        if (vitri >=1 && vitri <= khoa.length){
+           khoa.splice(vitri-1,1)
+           show()
+        } else {
+            alert("Vị trí không hợp lệ")
+        }
+    } else if (choice === "E"){
+        alert("Cám ơn bạn đã đến với Rikkei")
+        break
+    } else {
+        alert("Lựa chọn của bạn sai cú pháp")
+    }
+
+}
+
+
+
+
+
+
+
+
+ </script>
+</body>
+</html>

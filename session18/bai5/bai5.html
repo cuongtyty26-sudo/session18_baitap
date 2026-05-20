@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Sinh Viên</title>
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: #f4f4f4;
+      padding: 30px;
+    }
+
+    .container{
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group{
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    input{
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button{
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-size: 15px;
+    }
+
+    .add-btn{
+      background: green;
+    }
+
+    .edit-btn{
+      background: rgb(127, 182, 72);
+    }
+
+    .delete-btn{
+      background: rgb(215, 78, 96);
+    }
+
+    .search-box{
+      margin-bottom: 20px;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table th,
+    table td{
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    table th{
+      background: #007bff;
+      color: white;
+    }
+
+    tr:nth-child(even){
+      background: #f9f9f9;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Quản Lý Sinh Viên</h1>
+
+    
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Tên sinh viên">
+      <input type="number" id="age" placeholder="Tuổi">
+      <input type="text" id="className" placeholder="Lớp">
+
+      <button class="add-btn" onclick="addStudent()">
+        Thêm
+      </button>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="search"
+        placeholder="Tìm kiếm theo tên..."
+        oninput="searchStudent()"
+      >
+    </div>
+
+    
+    <table>
+
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Tuổi</th>
+          <th>Lớp</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+
+      <tbody id="studentList">
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <script>
+
+    let students = [];
+
+    let editIndex = -1;
+
+    // hiển thị danh sách
+    function renderStudents(data = students){
+
+      const studentList = document.getElementById("studentList");
+
+      studentList.innerHTML = "";
+
+      data.forEach((student,index)=>{
+
+        studentList.innerHTML += `
+          <tr>
+            <td>${student.name}</td>
+            <td>${student.age}</td>
+            <td>${student.className}</td>
+
+            <td>
+
+              <button
+                class="edit-btn"
+                onclick="editStudent(${index})"
+              >
+                Sửa
+              </button>
+
+              <button
+                class="delete-btn"
+                onclick="deleteStudent(${index})"
+              >
+                Xóa
+              </button>
+
+            </td>
+          </tr>
+        `;
+
+      });
+
+    }
+
+    
+    function addStudent(){
+
+      const name = document.getElementById("name").value;
+
+      const age = document.getElementById("age").value;
+
+      const className = document.getElementById("className").value;
+
+      if(name === "" || age === "" || className === ""){
+
+        alert("Vui lòng nhập đầy đủ thông tin");
+
+        return;
+      }
+
+      const student = {
+        name,
+        age,
+        className
+      };
+
+      
+      if(editIndex !== -1){
+
+        students[editIndex] = student;
+
+        editIndex = -1;
+
+      }else{
+
+        students.push(student);
+
+      }
+
+     
+      document.getElementById("name").value = "";
+
+      document.getElementById("age").value = "";
+
+      document.getElementById("className").value = "";
+
+      renderStudents();
+
+    }
+
+    
+    function deleteStudent(index){
+
+      students.splice(index,1);
+
+      renderStudents();
+
+    }
+
+  
+    function editStudent(index){
+
+      const student = students[index];
+
+      document.getElementById("name").value = student.name;
+
+      document.getElementById("age").value = student.age;
+
+      document.getElementById("className").value = student.className;
+
+      editIndex = index;
+
+    }
+
+  
+    function searchStudent(){
+
+      const keyword = document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+      const filteredStudents = students.filter(student =>
+
+        student.name.toLowerCase().includes(keyword)
+
+      );
+
+      renderStudents(filteredStudents);
+
+    }
+
+  </script>
+
+</body>
+</html>

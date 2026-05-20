@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+<script>
+
+let student = {
+  id: 1,
+  name: "Nguyễn Văn A",
+  gender: "Nam",
+  age: 20,
+  mark: 8
+};
+
+
+let newStudent = {
+  id: 2,
+  name: "Lưu Thị B",
+  gender: "Nữ",
+  age: 19,
+  mark: 9
+};
+
+
+let students = [];
+students.push(student);
+students.push(newStudent);
+
+let max = students[0]
+for (let i = 1;i<students.length;i++){
+    if (students[i].mark > max.mark){
+        max = students[i]
+    }
+}
+
+console.log(max)
+
+
+</script>
+</body>
+</html>
